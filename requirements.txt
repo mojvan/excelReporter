@@ -1,0 +1,7 @@
+pandas
+matplotlib
+reportlab
+arabic-reshaper
+python-bidi
+streamlit
+base64
