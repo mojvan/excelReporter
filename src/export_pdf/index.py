@@ -6,7 +6,11 @@ from src.export_pdf.create_pdf import create_pdf
 
 def make_pdf(result):
 
-  
+    # -----------------------------
+    # ساخت نمودار
+    # -----------------------------
+    create_chart(result)
+
     # -----------------------------
     # ساخت PDF
     # -----------------------------
@@ -14,13 +18,11 @@ def make_pdf(result):
         "reports/report.pdf"
     )
 
+
+
     create_pdf(result)
     
 
-    # -----------------------------
-    # ساخت نمودار
-    # -----------------------------
-    create_chart(result)
 
 
     print("PDF created")

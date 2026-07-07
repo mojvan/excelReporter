@@ -10,6 +10,13 @@ from src.export_pdf.index import make_pdf
 from src.validation import validate,ValidationError
 
 # =====================================================
+# تنظیمات صفحه
+# =====================================================
+st.set_page_config(
+    page_title="Excel Report Builder",
+    layout="wide"
+)
+# =====================================================
 # تابع بارگذاری فونت و تبدیل آن به Base64
 # =====================================================
 def load_font(path):
@@ -111,13 +118,7 @@ h3 {
 )
 
 
-# =====================================================
-# تنظیمات صفحه
-# =====================================================
-st.set_page_config(
-    page_title="Excel Report Builder",
-    layout="wide"
-)
+
 
 
 # =====================================================
@@ -186,17 +187,18 @@ if uploaded:
         st.error(str(e))
         st.stop()
 
-    except Exception:
-
-        # فقط برای برنامه‌نویس ثبت شود
-        print("System Error")
-
-        # یا اگر خواستی:
-        # logging.exception("System Error")
-
-        st.error(
-            "خطایی در پردازش فایل رخ داد."
-        )
+    except Exception as e:
+    # نمایش خطا در Streamlit
+        st.error(f"خطایی  رخ داد:\n\n{str(e)}")
+        print(e)
+    
+    # نمایش جزئیات کامل در کنسول
+        import traceback
+        print("=" * 50)
+        print("ERROR DETAILS:")
+        traceback.print_exc()
+        print("=" * 50)
+    
         st.stop()
 
     # =================================================

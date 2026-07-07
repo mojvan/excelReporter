@@ -1,7 +1,10 @@
+numpy
 pandas
 matplotlib
+streamlit
 reportlab
 arabic-reshaper
 python-bidi
-streamlit
-base64
+pybase64
+openpyxl
+xlsxwriter

@@ -7,9 +7,9 @@ def export(result):
 
     # یک فایل اکسل جدید با قابلیت ساخت نمودار و قالب بندی در آدرس مذکور ایجاد می‌کنیم.
     writer = pd.ExcelWriter(
-        "reports/report.xlsx",
-        engine="xlsxwriter"
-    )
+    "reports/report.xlsx",
+    engine="xlsxwriter"
+)
 
     # داده‌هایی که قرار است داخل فایل اکسل نوشته شوند را به یک دیتافریم تبدیل می‌کنیم.
     data = pd.DataFrame({
